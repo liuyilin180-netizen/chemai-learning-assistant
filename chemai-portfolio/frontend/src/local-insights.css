@@ -1,0 +1,63 @@
+.local-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.local-plan label{display:block;margin:16px 0}.local-plan input,.local-plan textarea{width:100%}.workspace-tabs button[aria-pressed=true]{background:var(--primary,#19c9b9);color:#081919}.student-insight-dialog{width:min(760px,calc(100vw - 32px));max-height:85dvh;overflow:auto}.block{display:block}.teacher-chat-workspace{height:620px;margin-bottom:16px;border:1px solid var(--border,#dce5e0);border-radius:16px;overflow:hidden;background:var(--surface,#fff)}.teacher-chat-workspace .ai-chat{height:100%}.teacher-chat-workspace .chat-scroll{min-height:0}.teacher-chat-workspace .chat-compose{position:static}.teacher-chat-workspace .chat-brand,.teacher-chat-workspace .chat-welcome{color:inherit}.teacher-chat-workspace .chat-header{flex-shrink:0}.teacher-chat-workspace .ai-chat{display:flex;flex-direction:column}.blueprint-picker{position:fixed;inset:5vh max(16px,calc((100vw - 900px)/2));z-index:70;overflow:auto;max-height:90dvh;box-shadow:0 0 0 100vmax #0008}.blueprint-picker .panel{margin-top:16px}.blueprint-preview{padding:16px;border:1px solid var(--border,#ddd);border-radius:12px}.learning-task-progress{font-size:13px}.queue-stage{display:inline-block;margin:4px 0}.paper-flow-steps{display:flex;gap:16px;flex-wrap:wrap;padding-left:20px}.wrong-tag-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.classification-tags{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.teacher-chat-workspace .ai-chat,
+.teacher-chat-workspace .chat-scroll,
+.teacher-chat-workspace .chat-compose {
+  background: #fff;
+  color: #172c40;
+}
+.teacher-chat-workspace .chat-header,
+.teacher-chat-workspace .chat-welcome,
+.teacher-chat-workspace .chat-topics button,
+.teacher-chat-workspace .chat-input-row,
+.teacher-chat-workspace .chat-icon-button,
+.teacher-chat-workspace .new-chat,
+.teacher-chat-workspace .ai-message,
+.teacher-chat-workspace .chat-drawer,
+.teacher-chat-workspace .chat-drawer button {
+  background: #f4f7fb;
+  color: #172c40;
+  border-color: #d7e2eb;
+}
+.teacher-chat-workspace .chat-header { border-bottom-color: #d7e2eb; }
+.teacher-chat-workspace .chat-compose { border-top-color: #d7e2eb; }
+.teacher-chat-workspace .ai-message.user { background: #dff2ef; }
+.teacher-chat-workspace .chat-brand strong,
+.teacher-chat-workspace .chat-welcome h2,
+.teacher-chat-workspace .chat-topics b,
+.teacher-chat-workspace textarea { color: #172c40; }
+.teacher-chat-workspace .chat-brand small,
+.teacher-chat-workspace .chat-welcome small,
+.teacher-chat-workspace .chat-topics small { color: #536d82; }
+.teacher-chat-workspace .chat-welcome > p { color: #536d82; }
+.teacher .is-teacher-chat {
+  height: 100dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.teacher .is-teacher-chat > .app-header { flex-shrink: 0; }
+.teacher .is-teacher-chat > .app-content {
+  display: flex;
+  min-height: 0;
+  padding: 20px 24px;
+}
+.teacher-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.teacher-workbench > h1 { font-size: 24px; line-height: 1.4; margin: 0; }
+.teacher-workbench > .teacher-chat-workspace { height: auto; flex: 1; min-height: 0; margin: 0; }
+@media (max-width: 700px) {
+  .teacher .is-teacher-chat > .app-content { margin-left: 0; padding: 16px; }
+  .teacher-workbench .chat-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.student .workspace-tabs[aria-label="学习计划来源"] {
+  border-bottom: 0;
+}

@@ -1,0 +1,48 @@
+.question-workspace-tabs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; border: 0; padding: 8px; background: #eaf0f4; border-radius: 14px; }
+.question-workspace-tabs a { justify-content: center; border: 0; border-radius: 10px; text-align: center; padding: 12px 8px; }
+.question-workspace-tabs a.active { background: #0d7377; color: white; }
+.question-mode-tabs { margin-top: -8px; }
+.grading-setup { margin: 20px 0; }
+.grading-setup > label, .grading-setup form > label { display: grid; gap: 8px; margin: 16px 0; }
+.grading-setup textarea { width: 100%; padding: 12px; font: inherit; border: 1px solid var(--line); border-radius: 10px; }
+.grading-setup select { width: 100%; }
+.grading-setup .local-actions, .batch-upload .local-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.grading-setup .primary, .batch-upload .primary { width: auto; min-width: 140px; margin: 0; }
+.batch-file-list > article { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); padding: 18px 0; }
+.batch-file-list p { overflow-wrap: anywhere; margin-bottom: 6px; }
+.batch-file-list article > div { min-width: 0; }
+.batch-file-list article > div:first-of-type { flex: 1; }
+.batch-thumb { width: 72px; height: 90px; object-fit: contain; border-radius: 8px; background: #edf2f5; }
+.manual-review-row { padding: 18px; border: 1px solid var(--line); border-radius: 12px; margin: 18px 0; }
+.manual-review-row > label { display: grid; gap: 8px; margin: 14px 0; }
+.manual-review-row textarea { width: 100%; font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 10px; }
+.manual-paper-review .local-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0; }
+.batch-file-list .local-actions { flex-shrink: 0; }
+.batch-upload { display: grid; gap: 20px; }
+.grading-task-filter { display: grid; gap: 8px; margin: 16px 0; max-width: 480px; }
+@media(max-width:700px) {
+ .question-workspace-tabs { gap: 6px; padding: 6px; }
+ .question-workspace-tabs a { font-size: 12px; padding: 8px 4px; min-height: 44px; }
+ .batch-file-list > article { flex-direction: column; align-items: flex-start; }
+ .batch-file-list .local-actions { flex-shrink: 1; }
+}
+
+.role-page .app-content .question-workspace-tabs { gap: 10px; }
+.role-page .app-content .question-workspace-tabs a { display: flex; align-items: center; justify-content: center; min-width: 0; }
+.grading-setup :is(select,input), .grading-task-filter select { padding: 12px; border: 1px solid var(--line,#dce7e8); border-radius: 10px; background: white; color: inherit; font: inherit; min-height: 44px; max-width: 100%; }
+@media(max-width:700px) {
+ .role-page .app-content .question-workspace-tabs { gap: 4px; }
+ .role-page .app-content .question-workspace-tabs a { font-size: 12px; padding: 10px 2px; white-space: nowrap; }
+}
+
+.batch-overview > label { display: grid; gap: 10px; margin: 18px 0; }
+.batch-overview progress { width: 100%; accent-color: #0d7377; height: 12px; }
+.batch-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.batch-metrics > div { padding: 12px; display: grid; gap: 10px; border-radius: 10px; background: #f3f8f8; }
+.batch-metrics strong { color: #0d7377; font-size: 20px; }
+.original-grade-comparison { padding: 16px; background: #f3f8f8; border: 1px solid #dce7e8; border-radius: 12px; margin-bottom: 18px; }
+.original-grade-comparison h3 { font-size: 16px; margin-top: 0; }
+.original-grade-comparison table { table-layout: fixed; width: 100%; border-collapse: collapse; font-size: 14px; }
+.original-grade-comparison th,.original-grade-comparison td { text-align: left; padding: 10px 6px; border-bottom: 1px solid #dce7e8; overflow-wrap: anywhere; }
+.original-grade-comparison th:first-child { width: 20%; }
+@media(max-width:700px) { .batch-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } .original-grade-comparison { padding: 12px; } .original-grade-comparison th,.original-grade-comparison td { font-size: 12px; padding: 8px 4px; } }

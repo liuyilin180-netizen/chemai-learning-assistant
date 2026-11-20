@@ -1,0 +1,80 @@
+.assistance-panel {
+  min-width: 0;
+}
+.assistance-panel p,
+.assistance-panel button {
+  overflow-wrap: anywhere;
+}
+.assistance-panel button {
+  min-height: 44px;
+}
+.assistance-panel textarea {
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+.assistance-panel .check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block: 12px;
+}
+.assistance-panel .check-row input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.ai-consent,
+.ai-grade-item {
+  padding: 14px;
+  margin-block: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.ai-grade-item p:last-child {
+  margin-bottom: 0;
+}
+.ai-messages {
+  display: grid;
+  gap: 12px;
+  margin-block: 16px;
+}
+.ai-message {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.ai-message b {
+  display: block;
+  margin-bottom: 8px;
+}
+.ai-message.user {
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+.assistance-panel details {
+  margin-top: 16px;
+}
+.assistance-panel details button {
+  display: block;
+  text-align: left;
+  margin-top: 8px;
+  max-width: 100%;
+}
+.chat-attachment .chat-image-preview { border: 0; padding: 0; background: transparent; flex-shrink: 0; cursor: zoom-in; }
+.chat-attachment .chat-image-preview img { display: block; }
+.chat-image-full { display: block; max-width: 100%; max-height: 70dvh; width: auto; height: auto; margin-inline: auto; object-fit: contain; }
+.chat-image-modal .chat-image-full { padding: 16px; }
+.roster-modal.student-image-modal { --text: #eef5f3; --surface: #191d1c; --line: #303a37; --accent: #20c9b7; color: var(--text); background: var(--surface); }
+.roster-modal.student-image-modal > header { background: var(--surface); }
+
+.chemistry-keyboard { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 6px 10px; }
+.assistance-panel .chemistry-keyboard button { min-width: 36px; min-height: 36px; padding: 6px 9px; font-size: 14px; border: 1px solid var(--line,#dce7e8); border-radius: 8px; background: var(--surface,#fff); color: inherit; }

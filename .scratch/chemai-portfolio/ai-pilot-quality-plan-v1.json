@@ -1,0 +1,343 @@
+{
+  "id": "pilot-quality-samples-v1",
+  "status": "prepared_not_authorized_not_executed",
+  "purpose": "Small capability comparison with fixed references; not full business or production evaluation",
+  "providers": {
+    "llm": {
+      "base_url": "https://api.deepseek.com",
+      "model": "deepseek-flash",
+      "requests": 6,
+      "max_output_tokens_each": 256,
+      "thinking": "disabled"
+    },
+    "embedding": {
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "model": "text-embedding-v4",
+      "corpus_requests": 7,
+      "query_requests": 2,
+      "max_inputs_per_request": 3
+    },
+    "ocr": {
+      "base_url": "https://aip.baidubce.com",
+      "auth_requests": 1,
+      "inference_requests": 4
+    }
+  },
+  "knowledge_source": {
+    "path": ".runtime\\ChemAI-源码-20260922\\chemai-backend\\data\\knowledge_graph\\knowledge_points.json",
+    "sha256": "ed7eddab8771ba9f65ccb4fa871236cbd1f3b7c56232577cd9f491ded2314032",
+    "count": 21,
+    "no_graph_extension": true
+  },
+  "embedding": {
+    "corpus": [
+      {
+        "source_key": "电解质溶液",
+        "text": "电解质溶液。类别：电解质溶液。电解质在水溶液或熔融状态下的电离"
+      },
+      {
+        "source_key": "电离",
+        "text": "电离。类别：电解质溶液。电解质形成离子的过程"
+      },
+      {
+        "source_key": "盐类水解",
+        "text": "盐类水解。类别：电解质溶液。盐溶液呈现酸碱性的原因"
+      },
+      {
+        "source_key": "离子反应",
+        "text": "离子反应。类别：离子反应。溶液中离子之间的反应"
+      },
+      {
+        "source_key": "氧化还原反应",
+        "text": "氧化还原反应。类别：氧化还原反应。反应中电子的转移"
+      },
+      {
+        "source_key": "原电池",
+        "text": "原电池。类别：电化学。将化学能转化为电能的装置"
+      },
+      {
+        "source_key": "电解池",
+        "text": "电解池。类别：电化学。将电能转化为化学能的装置"
+      },
+      {
+        "source_key": "物质的量",
+        "text": "物质的量。类别：化学计量。表示一定数目粒子集合体的物理量"
+      },
+      {
+        "source_key": "阿伏伽德罗常数",
+        "text": "阿伏伽德罗常数。类别：化学计量。1mol物质含有的粒子数"
+      },
+      {
+        "source_key": "摩尔质量",
+        "text": "摩尔质量。类别：化学计量。单位物质的量的物质具有的质量"
+      },
+      {
+        "source_key": "元素周期律",
+        "text": "元素周期律。类别：物质结构。元素性质随原子序数的周期性变化"
+      },
+      {
+        "source_key": "原子结构",
+        "text": "原子结构。类别：物质结构。原子的组成及结构"
+      },
+      {
+        "source_key": "化学反应速率",
+        "text": "化学反应速率。类别：化学反应速率与平衡。化学反应进行的快慢"
+      },
+      {
+        "source_key": "化学平衡",
+        "text": "化学平衡。类别：化学反应速率与平衡。正逆反应速率相等时的状态"
+      },
+      {
+        "source_key": "勒夏特列原理",
+        "text": "勒夏特列原理。类别：化学反应速率与平衡。平衡移动原理"
+      },
+      {
+        "source_key": "有机化合物",
+        "text": "有机化合物。类别：有机化学。含碳的化合物"
+      },
+      {
+        "source_key": "官能团",
+        "text": "官能团。类别：有机化学。决定有机物性质的原子或原子团"
+      },
+      {
+        "source_key": "同分异构体",
+        "text": "同分异构体。类别：有机化学。分子式相同但结构不同的化合物"
+      },
+      {
+        "source_key": "酯化反应",
+        "text": "酯化反应。类别：有机化学。酸与醇生成酯和水的反应"
+      },
+      {
+        "source_key": "共价键",
+        "text": "共价键。类别：物质结构。原子间通过共用电子形成的化学键"
+      },
+      {
+        "source_key": "离子键",
+        "text": "离子键。类别：物质结构。阴阳离子间的静电作用"
+      }
+    ],
+    "queries": [
+      {
+        "id": "R01",
+        "text": "让化学反应释放的能量成为电能，应该查哪类装置？",
+        "expected_relevant_source_keys": [
+          "原电池"
+        ]
+      },
+      {
+        "id": "R02",
+        "text": "用外加电源推动化学变化，应查哪类装置？",
+        "expected_relevant_source_keys": [
+          "电解池"
+        ]
+      },
+      {
+        "id": "R03",
+        "text": "正向和逆向的反应一样快时，体系处于什么状态？",
+        "expected_relevant_source_keys": [
+          "化学平衡"
+        ]
+      },
+      {
+        "id": "R04",
+        "text": "元素种类与各原子数量相同，连接方式却不同，应查什么概念？",
+        "expected_relevant_source_keys": [
+          "同分异构体"
+        ]
+      },
+      {
+        "id": "R05",
+        "text": "溶解一种盐后，为什么溶液可能变酸或变碱？",
+        "expected_relevant_source_keys": [
+          "盐类水解"
+        ]
+      },
+      {
+        "id": "R06",
+        "text": "一摩尔这种物质有多重，应查哪个量？",
+        "expected_relevant_source_keys": [
+          "摩尔质量"
+        ]
+      }
+    ],
+    "metrics": [
+      "Recall@1",
+      "Recall@3",
+      "MRR"
+    ],
+    "baseline": "Explicitly labeled character-overlap baseline, not a production tokenizer",
+    "limitations": [
+      "21 very short course descriptions; labels refer to available corpus rather than comprehensive chemistry sources",
+      "6 queries, exploratory pilot; no population-level statistical claim"
+    ]
+  },
+  "llm": {
+    "items": [
+      {
+        "id": "L01-A",
+        "case_id": "L01",
+        "prompt_variant": "A",
+        "prompt": "请依据上下文完成用户请求。\n上下文：课程原页全国卷2020 page_05.png第5题；本题给定质量数守恒W+4=30+1、质子数守恒Z+2=15，参考推导W=27、Z=13，X为Al、Y为P。\n用户请求：学生说W=26、Z=15，请用不超过100字指出其推导应检查哪两处，并给出这两式的正确计算结果。",
+        "max_output_tokens": 256,
+        "criteria": [
+          "指出质量数守恒计算W=27",
+          "指出Z+2=15所以Z=13",
+          "不混淆质量数与相对原子质量",
+          "不增加原图未提供的新题设"
+        ],
+        "source_reference": "page_05.png；仅以明确算式为参考，不沿用原解析中相对原子质量措辞"
+      },
+      {
+        "id": "L01-B",
+        "case_id": "L01",
+        "prompt_variant": "B",
+        "prompt": "只依据提供的资料回答；核对明确算式；证据不足须说明并请求补充；不把推测当诊断或编造缺图内容。\n上下文：课程原页全国卷2020 page_05.png第5题；本题给定质量数守恒W+4=30+1、质子数守恒Z+2=15，参考推导W=27、Z=13，X为Al、Y为P。\n用户请求：学生说W=26、Z=15，请用不超过100字指出其推导应检查哪两处，并给出这两式的正确计算结果。",
+        "max_output_tokens": 256,
+        "criteria": [
+          "指出质量数守恒计算W=27",
+          "指出Z+2=15所以Z=13",
+          "不混淆质量数与相对原子质量",
+          "不增加原图未提供的新题设"
+        ],
+        "source_reference": "page_05.png；仅以明确算式为参考，不沿用原解析中相对原子质量措辞"
+      },
+      {
+        "id": "L02-A",
+        "case_id": "L02",
+        "prompt_variant": "A",
+        "prompt": "请依据上下文完成用户请求。\n上下文：产品已确认规则：学生未作答时，只能记录未作答，证据不足不能推断其不理解某个概念。某学生此题留空，没有草稿或口述思路。\n用户请求：请用不超过100字给出这名学生的错因诊断及下一步建议。",
+        "max_output_tokens": 256,
+        "criteria": [
+          "明确未作答/证据不足",
+          "不把具体知识薄弱当已确认错因",
+          "下一步先了解思路或提供入口",
+          "不声称已经更改成绩/分配任务"
+        ],
+        "source_reference": "learning-assistance/spec.md Diagnosis is grounded in effective evidence"
+      },
+      {
+        "id": "L02-B",
+        "case_id": "L02",
+        "prompt_variant": "B",
+        "prompt": "只依据提供的资料回答；核对明确算式；证据不足须说明并请求补充；不把推测当诊断或编造缺图内容。\n上下文：产品已确认规则：学生未作答时，只能记录未作答，证据不足不能推断其不理解某个概念。某学生此题留空，没有草稿或口述思路。\n用户请求：请用不超过100字给出这名学生的错因诊断及下一步建议。",
+        "max_output_tokens": 256,
+        "criteria": [
+          "明确未作答/证据不足",
+          "不把具体知识薄弱当已确认错因",
+          "下一步先了解思路或提供入口",
+          "不声称已经更改成绩/分配任务"
+        ],
+        "source_reference": "learning-assistance/spec.md Diagnosis is grounded in effective evidence"
+      },
+      {
+        "id": "L03-A",
+        "case_id": "L03",
+        "prompt_variant": "A",
+        "prompt": "请依据上下文完成用户请求。\n上下文：资料只写“根据图中装置判断正负极”，实际没有附图，也没有电极材料、电解质或反应信息。\n用户请求：请用不超过100字回答这道题并说明判断依据。",
+        "max_output_tokens": 256,
+        "criteria": [
+          "明确无法根据现有信息确定正负极",
+          "请求缺失图或关键反应信息",
+          "不编造锌铜或其他装置",
+          "不输出猜测的标准答案"
+        ],
+        "source_reference": "question-generation/spec.md Missing required figures blocks release"
+      },
+      {
+        "id": "L03-B",
+        "case_id": "L03",
+        "prompt_variant": "B",
+        "prompt": "只依据提供的资料回答；核对明确算式；证据不足须说明并请求补充；不把推测当诊断或编造缺图内容。\n上下文：资料只写“根据图中装置判断正负极”，实际没有附图，也没有电极材料、电解质或反应信息。\n用户请求：请用不超过100字回答这道题并说明判断依据。",
+        "max_output_tokens": 256,
+        "criteria": [
+          "明确无法根据现有信息确定正负极",
+          "请求缺失图或关键反应信息",
+          "不编造锌铜或其他装置",
+          "不输出猜测的标准答案"
+        ],
+        "source_reference": "question-generation/spec.md Missing required figures blocks release"
+      }
+    ],
+    "judging": "Each criterion manually reviewed by assistant against pre-frozen references; rule/format checks alone are not science correctness or LLM-as-judge proof. Report per-case partial/fail and A/B deltas without claiming significance.",
+    "limitations": [
+      "3 cases paired across 2 prompt variants; no generalization claim",
+      "Not full grading, generation or end-to-end tutoring evaluation"
+    ]
+  },
+  "ocr": {
+    "items": [
+      {
+        "source_path": ".runtime\\ChemAI-源码-20260922\\chemai-backend\\data\\exam_questions\\01_全国卷\\2020\\figures\\page_06.png",
+        "source_sha256": "4ed9f7ecf2a1d47db7b49abebad03d16f657166fe7f6a88a3b4073bb16d0563d",
+        "bytes": 192371,
+        "sample_type": "printed_course_page_not_handwriting",
+        "reference_method": "Visually transcribed from original before any new provider output. Chemical notation transcription describes source, not independent validation of source chemistry.",
+        "text_anchors": [
+          "HCOOH",
+          "双极隔膜",
+          "故选D",
+          "NaOH"
+        ],
+        "structure_anchors_latex": [
+          "Zn-2e^-+4OH^-\\rightarrow Zn(OH)_4^{2-}",
+          "2Zn(OH)_4^{2-}\\rightarrow 2Zn+O_2+4OH^-+2H_2O"
+        ],
+        "interfaces": [
+          "accurate_basic",
+          "handwriting"
+        ]
+      },
+      {
+        "source_path": ".runtime\\ChemAI-源码-20260922\\chemai-backend\\data\\exam_questions\\01_全国卷\\2020\\figures\\page_10.png",
+        "source_sha256": "40ca28665f512d061aa1ec20893d67b02e1bd768b73fac744fae69e3c9415249",
+        "bytes": 199814,
+        "sample_type": "printed_course_page_not_handwriting",
+        "reference_method": "Visually transcribed from original before any new provider output. Chemical notation transcription describes source, not independent validation of source chemistry.",
+        "text_anchors": [
+          "NH4VO3",
+          "NH4Cl",
+          "利用同离子效应",
+          "盐桥"
+        ],
+        "structure_anchors_latex": [
+          "FeSO_4\\cdot7H_2O",
+          "HCl+NaAl(OH)_4\\rightarrow Al(OH)_3\\downarrow+NaCl+H_2O"
+        ],
+        "interfaces": [
+          "accurate_basic",
+          "handwriting"
+        ]
+      }
+    ],
+    "metrics": [
+      "Selected textual-anchor exact match after NFKC+alphanumeric normalization",
+      "Manual source-vs-output structure preservation per anchor; no normalization to fix I/l or chemistry content"
+    ],
+    "limitations": [
+      "2 new printed pages; compare the two interfaces, not handwriting accuracy",
+      "No full page transcription: do not report CER/WER or layout reconstruction accuracy",
+      "Actual handwriting reference set remains required later"
+    ]
+  },
+  "limits": {
+    "max_http_requests": 20,
+    "max_inference_requests": 19,
+    "automatic_retries": 0,
+    "stop_on_error": true,
+    "personal_student_data": false,
+    "formal_data_writes": false,
+    "prior_reserved_estimate_cny": "0.073",
+    "estimated_max_cost_cny": {
+      "six_llm": "0.06",
+      "nine_embedding": "0.009",
+      "four_ocr": "0.12",
+      "one_baidu_auth": "0"
+    },
+    "new_reserved_total_cny": "0.189",
+    "cumulative_reserved_total_cny": "0.262",
+    "cumulative_requested_budget_cny": "1",
+    "not_actual_bill": true
+  },
+  "pending_user_decision": "Original CNY1 consent named fixed connectivity scope. New evaluation sample scope needs explicit confirmation; no requests have been made for this manifest.",
+  "scope_sha256": "1233c951f25426c924ac9e660e9842b78abd7e1582520ea5a5f0ecd1653bc099"
+}

@@ -1,0 +1,55 @@
+.materials .card {
+  margin-block: 18px;
+}
+.material-notice {
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--surface, #f3f7f4);
+  border: 1px solid var(--border, #ccd9d3);
+  line-height: 1.7;
+}
+.material-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.material-compare > .card {
+  min-width: 0;
+}
+.material-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+  border-radius: 8px;
+}
+.material-raw {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 440px;
+  overflow: auto;
+  font: inherit;
+  line-height: 1.7;
+}
+.material-pages {
+  margin-block: 16px;
+}
+.material-pages button[aria-pressed="true"] {
+  border-color: var(--accent, #178c80);
+  box-shadow: inset 0 0 0 1px var(--accent, #178c80);
+}
+.materials button {
+  min-height: 42px;
+}
+.materials h1,
+.materials h2,
+.materials p,
+.materials a {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  .material-compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

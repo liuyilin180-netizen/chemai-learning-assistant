@@ -1,0 +1,77 @@
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { readCorrections, diagnosisKey, invalidateStudentDrafts } from "./diagnosis-data";
+import { overviewModel, bindProfiles, periods } from "./class-overview-data";
+import { FileDropZone } from "./FileDropZone";
+import { ManualPaperReview } from "./ManualPaperReview";
+import { getWorkspaceFile, saveWorkspaceFile, clearWorkspaceFiles } from "./workspace-files";
+import { readWorkspaceDraft } from "./workspace-drafts";
+
+vi.mock("./GradingScope", () => ({ useGradingScope: () => ({ owner: "owner", paper: { id: "p", title: "月考", reference: "A", criteria: "守恒关系正确得2分", version: 1 } }) }));
+beforeEach(() => sessionStorage.clear());
+afterEach(cleanup);
+it("修正只覆盖对应考试和班级的分类，不改变分数或其他学生", () => {
+  const students = [0, 1].map(i => ({ id: "s" + i, display_name: "同学" + i, student_number: "2026000" + i, classes: [] }));
+  const slots = bindProfiles({}, students);
+  const before = overviewModel(students, slots, periods[0]);
+  sessionStorage.setItem(diagnosisKey("t", "c", "monthly"), JSON.stringify({ s0: { barrier: 2, note: "核对过原答", version: 1, at: "2026-11-10" }, s1: { barrier: 7, note: "非法类型", version: 1, at: "now" } }));
+  const correction = readCorrections("t", "c", "monthly");
+  expect(Object.keys(correction)).toEqual(["s0"]);
+  expect(readCorrections("t", "other", "monthly")).toEqual({});
+  expect(readCorrections("t", "c", "baseline")).toEqual({});
+  const after = overviewModel(students, slots, periods[0], correction);
+  expect(after.rows.map(r => r.score)).toEqual(before.rows.map(r => r.score));
+  expect(after.rows[0]!.barrier).toBe(2);
+  expect(after.classified).toBe(before.classified + 1);
+  expect(after.rows[1]).toEqual(before.rows[1]);
+});
+it("依据更新要求旧计划和练习重新核对，已确认历史及其他对象保留", () => {
+  sessionStorage.setItem("chemai:student-plan:t:s", JSON.stringify({ draft: { goal: "目标" }, history: [{ goal: "已确认" }] }));
+  sessionStorage.setItem("chemai:targeted-exercise:t:s:monthly", JSON.stringify({ selected: ["q"], status: "草稿" }));
+  sessionStorage.setItem("chemai:student-plan:t:other", JSON.stringify({ draft: { goal: "另一人" } }));
+  invalidateStudentDrafts("t", "s");
+  expect(JSON.parse(sessionStorage.getItem("chemai:student-plan:t:s")!).draft.needsReview).toBe(true);
+  expect(JSON.parse(sessionStorage.getItem("chemai:student-plan:t:s")!).history).toEqual([{ goal: "已确认" }]);
+  expect(JSON.parse(sessionStorage.getItem("chemai:targeted-exercise:t:s:monthly")!).needsReview).toBe(true);
+  expect(JSON.parse(sessionStorage.getItem("chemai:student-plan:t:other")!).draft.needsReview).toBeUndefined();
+});
+it("批次选择先校验全部文件，超过10份或夹带非法格式不替换原选择", () => {
+  const select = vi.fn(), many = vi.fn();
+  render(<FileDropZone multiple disabled={false} onSelect={select} onSelectMany={many}/>);
+  const files = Array.from({ length: 10 }, (_, i) => new File(["x"], `${i}.png`, { type: "image/png" }));
+  const drop = (selected: File[]) => fireEvent.drop(screen.getByRole("button", { name: "选择或拖拽答题卡" }), { dataTransfer: { files: selected } });
+  drop(files); expect(many).toHaveBeenCalledWith(files); expect(select).not.toHaveBeenCalled();
+  drop([...files, files[0]!]); expect(many).toHaveBeenCalledTimes(1); expect(screen.getByRole("alert")).toHaveTextContent("10");
+  drop([files[0]!, new File(["x"], "bad.exe")]); expect(many).toHaveBeenCalledTimes(1);
+});
+it("文件缓存按身份隔离，退出只清理自己的原文件", async () => {
+  await saveWorkspaceFile("a", "answer", new Blob(["a"]));
+  await saveWorkspaceFile("b", "answer", new Blob(["b"]));
+  expect((await getWorkspaceFile("a", "answer"))?.size).toBe(1);
+  await clearWorkspaceFiles("a");
+  expect(await getWorkspaceFile("a", "answer")).toBeNull();
+  expect((await getWorkspaceFile("b", "answer"))?.size).toBe(1);
+  await clearWorkspaceFiles("b");
+});
+it("手动批改需原答、有效分值、依据和确认；保存版本不请求正式发布", () => {
+  const fetcher = vi.spyOn(globalThis, "fetch");
+  const view = render(<ManualPaperReview fileId="f" sourceVersion={1} sourceText="原答文字"/>);
+  fireEvent.click(screen.getByRole("button", { name: "预览批改结果" }));
+  expect(screen.getByRole("status")).toHaveTextContent("填写第1题作答");
+  fireEvent.change(screen.getByLabelText("第1题手动作答"), { target: { value: "A" } });
+  fireEvent.change(screen.getByLabelText("第1题手动满分"), { target: { value: "2" } });
+  fireEvent.change(screen.getByLabelText("第1题手动得分"), { target: { value: "3" } });
+  fireEvent.change(screen.getByLabelText("第1题手动判定依据"), { target: { value: "守恒正确" } });
+  fireEvent.click(screen.getByRole("button", { name: "预览批改结果" }));
+  expect(screen.getByRole("status")).toHaveTextContent("分值须在0至本题满分之间");
+  fireEvent.change(screen.getByLabelText("第1题手动得分"), { target: { value: "2" } });
+  fireEvent.click(screen.getByRole("button", { name: "预览批改结果" }));
+  expect(screen.getByRole("button", { name: "确认保存批改结果" })).toBeDisabled();
+  fireEvent.click(screen.getByLabelText("已核对当前试卷、原答、参考及采分准则"));
+  fireEvent.click(screen.getByRole("button", { name: "确认保存批改结果" }));
+  expect(readWorkspaceDraft<{saved:{version:number}}>("owner", "manual-grading:f:p")?.saved.version).toBe(1);
+  view.unmount();
+  render(<ManualPaperReview fileId="f" sourceVersion={2} sourceText="新版校正"/>);
+  expect(screen.getByText(/原文或评分依据已更新/)).toBeInTheDocument();
+  expect(fetcher).not.toHaveBeenCalled(); fetcher.mockRestore();
+});

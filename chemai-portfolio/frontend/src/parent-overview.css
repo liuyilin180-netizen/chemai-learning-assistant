@@ -1,0 +1,46 @@
+.parent-overview-body { display: grid; gap: 18px; padding-bottom: 54px; }
+.parent-overview-intro h2 { margin: 0 0 10px; font-size: 21px; }
+.parent-overview-intro p { margin: 5px 0; font-size: 13px; line-height: 1.7; }
+.parent-overview-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.parent .home-parent .parent-overview-metrics .parent-overview-metric { margin: 0; padding: 19px 16px; min-width: 0; }
+.parent-overview-metric > div { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 13px; }
+.parent-overview-metric svg { flex-shrink: 0; color: #387442; }
+.parent-overview-metric strong { display: block; margin-top: 13px; color: #1e4925; font-size: 30px; line-height: 1.2; }
+.parent-overview-metric strong small { margin-left: 5px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.parent-metric-caption { margin: -7px 2px 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.parent .home-parent .parent-overview-body > .panel { margin: 0; padding: 22px 20px; }
+.parent-overview-body .panel h2 { margin: 0 0 17px; font-size: 18px; }
+.parent-traits dl { margin: 0; }
+.parent-traits dl > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 11px 0; }
+.parent-traits dt { font-weight: 600; font-size: 13px; }
+.parent-traits dd { margin: 0; font-size: 13px; line-height: 1.8; color: #52634c; }
+.parent-traits > p, .parent-empty p, .parent-activity > p { font-size: 12px; line-height: 1.8; }
+.parent-activity ol { margin: 0; padding: 0; list-style: none; }
+.parent-activity li { position: relative; padding: 0 0 20px 19px; border-left: 1px solid #dce6d7; }
+.parent-activity li:last-child { padding-bottom: 0; }
+.parent-activity li::before { content: ""; width: 7px; height: 7px; background: #61936a; border-radius: 50%; position: absolute; left: -4px; top: 5px; }
+.parent-activity time { font-size: 12px; color: var(--muted); }
+.parent-activity li p { margin: 6px 0 0; font-size: 13px; line-height: 1.8; }
+.parent-family-advice ol { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.9; }
+.parent-family-advice li + li { margin-top: 10px; }
+.parent .parent-report-link { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 15px 18px; border-radius: 14px; background: #edf3e8; color: #244c25; }
+.parent .parent-state { padding: 28px 22px; margin-top: 0; }
+.parent-state h2 { font-size: 20px; margin-top: 12px; }
+.parent-state p { line-height: 1.8; font-size: 14px; }
+.parent-state-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.parent-state label { display: block; margin-top: 18px; }
+.parent-state .button, .parent-state button { min-height: 44px; }
+.parent .parent-ai-modal { border: 0; border-radius: 24px; padding: 0; width: min(calc(var(--mobile-frame-width, 460px) - 24px), calc(100vw - 24px)); height: min(720px, calc(100dvh - 32px)); max-height: calc(100dvh - 32px); background: #edf2e9; color: var(--text); }
+.parent-ai-modal::backdrop { background: #162c2680; }
+.parent-ai-modal-inner { display: flex; flex-direction: column; height: 100%; overflow: hidden; padding: 16px; gap: 14px; }
+.parent-ai-modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.parent-ai-modal-header h2 { font-size: 18px; margin: 0; }
+.parent-ai-modal-header p { font-size: 12px; margin: 5px 0 0; color: var(--muted); }
+.parent-ai-modal-header button { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; padding: 0; border-radius: 50%; }
+.parent-ai-modal .parent-support-chat { overflow: hidden; }
+.parent-ai-modal .parent-support-compose button { min-height: 44px; width: 44px; height: 44px; }
+.parent-ai-modal .parent-support-compose input { font-size: 14px; }
+.parent-ai-modal .parent-support-compose:focus-within { border-color: #4f7d55; box-shadow: 0 0 0 2px #4f7d551a; }
+.parent-ai-modal .parent-support-compose input:focus { outline: none; box-shadow: none; }
+.parent button.parent-ai-entry { border: 0; cursor: pointer; }
+@media (min-width: 760px) { .parent-overview-body { max-width: 760px; margin: 0 auto; } }

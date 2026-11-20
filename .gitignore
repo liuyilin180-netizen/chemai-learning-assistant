@@ -1,0 +1,37 @@
+# Local identities, credentials, AI runs, uploaded files and databases
+**/.local/
+**/.env
+**/.env.*
+!**/.env.example
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.dpapi
+*.key
+*.pem
+*.pfx
+*.p12
+*.log
+
+# Installed dependencies, caches and generated outputs
+**/.venv/
+**/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+**/.vite/
+**/dist/
+**/test-results/
+**/playwright-report/
+*.pyc
+Thumbs.db
+.DS_Store
+
+# Only the required, nonpersonal course inputs are versioned
+.runtime/*/chemai-backend/data/answer_sheets/
+.runtime/*/chemai-backend/data/audit/
+.runtime/*/chemai-backend/data/chromadb/
+.runtime/*/chemai-backend/data/question_images/
+.runtime/**/*.md

@@ -1,0 +1,37 @@
+.parent .parent-learning-report { display: grid; gap: 16px; padding-bottom: 64px; }
+.parent .parent-learning-report > .panel { margin: 0; padding: 22px 20px; border-radius: 24px; background: #fff; }
+.parent-learning-report h2 { margin: 0 0 16px; font-size: 19px; line-height: 1.5; }
+.parent-learning-report p { margin: 10px 0; font-size: 14px; line-height: 1.85; overflow-wrap: anywhere; }
+.parent-report-period { display: grid; gap: 8px; font-size: 14px; margin: 18px 0; }
+.parent-report-period select { min-height: 46px; width: 100%; border-radius: 12px; background: #f8faf6; }
+.parent-learning-report .parent-report-dates p { color: var(--muted); font-size: 12px; margin: 4px 0; }
+.parent-report-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+.parent-report-metrics > div { min-width: 0; padding: 13px; background: #f3f7ef; border-radius: 14px; }
+.parent-report-metrics span { font-size: 13px; color: var(--muted); }
+.parent-report-metrics strong { display: block; margin-top: 9px; font-size: 28px; color: #244b24; line-height: 1.2; }
+.parent-report-metrics small { margin-left: 5px; font-size: 13px; font-weight: 400; }
+.parent-learning-report .parent-report-note { font-size: 12px; color: var(--muted); line-height: 1.85; }
+.parent-report-topics article + article { margin-top: 22px; }
+.parent-topic-label { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 10px; }
+.parent-topic-label h3 { margin: 0; font-size: 15px; }
+.parent-topic-label span { font-size: 12px; color: var(--muted); }
+.parent-report-track { height: 9px; overflow: hidden; background: #e6eddf; border-radius: 8px; }
+.parent-report-track i { display: block; height: 100%; background: #4c8052; border-radius: inherit; }
+.parent-report-topics article p { margin: 7px 0 0; font-size: 13px; color: var(--muted); }
+.parent-report-characteristics dl { margin: 0; }
+.parent-report-characteristics dl > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 10px 0; font-size: 14px; line-height: 1.8; }
+.parent-report-characteristics dt { font-weight: 600; }
+.parent-report-characteristics dd { margin: 0; color: #53614d; }
+.parent-report-family ol { margin: 0; padding-left: 20px; line-height: 1.9; font-size: 14px; }
+.parent-report-family li + li { margin-top: 10px; }
+.parent-report-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.parent .parent-report-actions button, .parent .parent-report-check { width: 100%; min-height: 48px; margin: 0; padding: 12px 8px; font-size: 14px; border-radius: 20px; }
+.parent .parent-report-actions button.primary { background: #c8eeb2; color: #173717; border-color: transparent; }
+.parent-learning-report .parent-report-feedback { margin: 0; padding: 12px 14px; border-radius: 12px; background: #f3f6ef; }
+.parent-ai-modal-header .parent-ai-period { max-width: 320px; overflow-wrap: anywhere; }
+.parent-support-context { padding: 10px 12px; border-radius: 12px; background: #e1eadb; font-size: 12px; line-height: 1.7; }
+.parent-support-context p { margin: 0 0 8px; }
+.parent-support-context > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.parent-support-context button { min-height: 42px; padding: 8px 12px; font-size: 13px; }
+.parent-support-scope { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 0; }
+@media (min-width: 760px) { .parent .parent-learning-report { max-width: 760px; margin: 0 auto; } }

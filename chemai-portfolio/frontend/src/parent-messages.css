@@ -1,0 +1,11 @@
+.parent .message-copy time { display: block; margin-top: 7px; font-size: 12px; line-height: 1.7; color: var(--muted); overflow-wrap: anywhere; }
+.parent .message-copy p { line-height: 1.7; }
+.parent .message-read-state { flex-shrink: 0; font-size: 13px; padding-left: 8px; }
+.parent .message-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.parent .message-actions button, .parent .message-recovery button, .parent .parent-message-state button { min-height: 44px; }
+.parent .message-recovery { margin: 14px 0; padding: 12px; border-radius: 12px; background: #f4f6ef; }
+.parent .message-recovery p { font-size: 13px; line-height: 1.8; }
+.parent .parent-message-empty { padding: 24px 12px; text-align: center; }
+.parent-message-empty h2 { font-size: 18px; }
+.parent-message-empty p { color: var(--muted); line-height: 1.8; font-size: 14px; }
+.parent-message-state p { line-height: 1.8; }

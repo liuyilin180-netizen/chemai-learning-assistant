@@ -1,0 +1,214 @@
+.examples-main {
+  max-width: 1060px;
+  margin: auto;
+  min-width: 0;
+}
+.student .examples-main,
+.parent .examples-main {
+  padding: 24px 16px 100px;
+}
+.example-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+.example-heading h1 {
+  margin: 0;
+}
+.example-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.example-tabs button {
+  min-height: 44px;
+  padding: 10px 14px;
+}
+.example-tabs button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-text, #101b18);
+}
+.examples-main label:not(.example-check) {
+  display: grid;
+  gap: 8px;
+  margin-block: 16px;
+}
+.examples-main input:not([type="checkbox"]),
+.examples-main select,
+.examples-main textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+}
+.examples-main textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+.example-check {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-block: 16px;
+}
+.example-check input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.example-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 24px;
+}
+.example-metrics > div {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+}
+.example-metrics strong {
+  display: block;
+  font-size: 25px;
+  margin-top: 8px;
+  color: var(--accent);
+}
+.example-bars > div {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr) 3em;
+  gap: 10px;
+  align-items: center;
+  margin-block: 16px;
+}
+.example-track {
+  height: 10px;
+  background: var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.example-track span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.example-messages {
+  display: grid;
+  gap: 10px;
+}
+.message-entry {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  min-width: 0;
+}
+.message-entry.is-open {
+  border-color: var(--accent);
+}
+.example-messages .message-summary {
+  display: flex;
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  min-height: 64px;
+}
+.message-summary > span {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.example-detail {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin-block: 20px;
+}
+.examples-main button,
+.examples-main p {
+  overflow-wrap: anywhere;
+}
+.example-detail button {
+  margin: 6px;
+}
+.message-entry .message-detail {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  margin: 0;
+  padding: 14px 18px 18px;
+}
+.message-detail > p {
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+.message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.message-detail .message-actions button {
+  margin: 0;
+  min-height: 42px;
+  font-size: 13px;
+}
+.examples-main details {
+  margin-top: 16px;
+}
+.example-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #0008;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.example-modal {
+  width: min(540px, 100%);
+  max-height: 85dvh;
+  overflow: auto;
+}
+.parent .example-modal {
+  width: min(calc(var(--mobile-frame-width, 460px) - 32px), 100%);
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.example-modal button {
+  margin: 6px;
+}
+.example-pre {
+  white-space: pre-wrap;
+}
+@media (max-width: 450px) {
+  .example-metrics {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .example-metrics > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .example-metrics strong {
+    margin: 0;
+  }
+}
+.binding-code-value { font-size: 28px; letter-spacing: .2em; font-weight: 700; color: var(--accent); }
+.binding-copy-content { padding: 20px; }
+.binding-copy-content input { width: 100%; font-size: 24px; padding: 12px; letter-spacing: .15em; }
+.roster-modal.student-binding-modal { --text: #eef5f3; --surface: #191d1c; --line: #303a37; color: var(--text); background: var(--surface); }
+.roster-modal.student-binding-modal > header { background: var(--surface); }
+.report-cause-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.report-cause-grid > div { display: grid; gap: 8px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; }
+.report-cause-grid strong { font-size: 22px; color: var(--accent); }

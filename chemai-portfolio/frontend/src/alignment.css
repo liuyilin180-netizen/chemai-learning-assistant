@@ -1,0 +1,346 @@
+/* Confirmed prototype shell: teacher desk, student four tabs, parent three tabs. */
+.workspace-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 0 16px;
+}
+.workspace-heading h1 {
+  margin: 4px 0 10px;
+  font-size: 26px;
+}
+.workspace-heading p {
+  color: var(--muted);
+  margin: 6px 0;
+}
+.workspace-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+.workspace-tabs a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 4px;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+}
+.workspace-tabs a.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.workspace-kicker {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 16px 0 10px;
+}
+.teacher {
+  --bg: #f6f8fb;
+  --accent: #0d7377;
+  --surface: #fff;
+  --line: #e0e7ef;
+  --text: #1e293b;
+  --muted: #64748b;
+}
+.teacher .app-content {
+  margin-left: 238px;
+  padding: 16px 30px 48px;
+}
+.teacher .app-header {
+  padding-left: 270px;
+  background: #fff;
+}
+.teacher-nav {
+  width: 238px;
+  top: 0;
+  z-index: 5;
+  background: #213145;
+  color: #d7e3ed;
+  padding: 26px 16px 20px;
+  gap: 7px;
+  overflow-y: auto;
+}
+.sidebar-brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 0 8px 24px;
+  color: #fff;
+}
+.sidebar-brand strong {
+  font-size: 24px;
+}
+.sidebar-brand small,
+.sidebar-person small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #a8bbce;
+}
+.sidebar-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 8px 24px;
+  border-top: 1px solid #ffffff18;
+  border-bottom: 1px solid #ffffff18;
+  margin-bottom: 12px;
+}
+.teacher-nav a {
+  color: #c9d8e5;
+  background: transparent;
+  min-height: 48px;
+  font-size: 14px;
+  padding: 13px 14px;
+  gap: 14px;
+}
+.teacher-nav a:hover {
+  background: #ffffff0a;
+}
+.teacher-nav a.active {
+  background: #0d737744;
+  color: #8bf2e8;
+  box-shadow: inset 3px 0 #32bdb4;
+}
+.teacher-nav .sidebar-settings {
+  margin-top: auto;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-self: end;
+}
+.header-actions a {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 36px;
+  color: var(--accent);
+}
+.header-actions a,
+.bottom-nav a {
+  position: relative;
+}
+.unread-badge {
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: 20px;
+  min-width: 16px;
+  height: 16px;
+  padding: 1px 4px;
+  font-size: 10px;
+  text-align: center;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.teacher .app-header > span {
+  margin-left: auto;
+}
+.mobile-menu,
+.nav-shade {
+  display: none;
+}
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.quick-links .button {
+  border: 1px solid var(--line);
+  padding: 12px 16px;
+  border-radius: 10px;
+}
+.profile-links {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 20px 0;
+  background: var(--surface);
+}
+.profile-links a {
+  padding: 18px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.profile-links a:last-child {
+  border: 0;
+}
+.bottom-nav {
+  z-index: 4;
+}
+.bottom-nav a {
+  color: var(--muted);
+  min-width: 0;
+  flex: 1;
+}
+.bottom-nav a.active {
+  color: var(--accent);
+  font-weight: 700;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-radius: 12px;
+  padding: 8px;
+}
+.paper-answer {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.paper-confirmation > .button {
+  display: inline-flex;
+  padding: 12px 16px;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.parent-support {
+  display: block;
+}
+.parent-support strong {
+  font-size: 18px;
+  color: var(--accent);
+}
+.paper-confirmation .example-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 20px 0;
+}
+.paper-confirmation .example-check input {
+  width: 18px;
+  flex-shrink: 0;
+}
+.teacher-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.teacher-shortcuts .panel {
+  margin-top: 0;
+}
+.paper-answer {
+  display: block;
+}
+.upload-selection img {
+  display: block;
+  max-width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+.paper-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: 16px 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.family-card .panel-title {
+  justify-content: space-between;
+}
+.student .examples-main,
+.parent .examples-main {
+  padding-bottom: 40px;
+}
+.teacher .examples-main {
+  padding: 20px 0;
+}
+.teacher .grading-center .learning-main {
+  max-width: none;
+  padding: 0;
+}
+.teacher .grading-center .materials {
+  padding-inline: 0;
+}
+@media (min-width: 1000px) {
+  .teacher .dashboard {
+    max-width: 1240px;
+  }
+  .teacher .dashboard .person-row {
+    max-width: 560px;
+  }
+}
+@media (max-width: 760px) {
+  .teacher .app-header {
+    padding: 0 16px;
+  }
+  .teacher .app-header .wordmark {
+    margin-right: auto;
+  }
+  .mobile-menu {
+    display: grid;
+    place-items: center;
+    padding: 8px;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+  }
+  .teacher-nav {
+    width: 238px;
+    top: 64px;
+    transform: translateX(-100%);
+    transition: transform 0.15s ease;
+    padding: 20px 16px;
+  }
+  .teacher-nav.is-open {
+    transform: translateX(0);
+  }
+  .teacher-nav a {
+    font-size: 14px;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+  .teacher-nav small {
+    display: block;
+  }
+  .teacher .app-content {
+    margin-left: 0;
+    padding: 0 16px 30px;
+  }
+  .nav-shade {
+    display: block;
+    position: fixed;
+    inset: 64px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: #0007;
+    z-index: 4;
+  }
+  .workspace-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .workspace-heading h1 {
+    font-size: 24px;
+  }
+  .workspace-tabs {
+    gap: 0 16px;
+  }
+  .workspace-tabs a {
+    font-size: 13px;
+  }
+  .teacher .dashboard {
+    padding: 20px 0;
+  }
+  .teacher-shortcuts {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

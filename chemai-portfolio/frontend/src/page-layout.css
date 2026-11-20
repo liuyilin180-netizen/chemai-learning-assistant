@@ -1,0 +1,230 @@
+/* Shared page rhythm. Chat, login, onboarding and tables retain their own layouts. */
+/* Loaded by the app shell so direct task-list visits need no learning-page chunk. */
+.role-page .app-content .archive-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0 24px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.role-page .app-content .archive-switch > button {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.role-page .app-content .archive-switch > button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.role-page .app-content {
+  --page-gutter: 16px;
+  --page-top: 16px;
+  --section-gap: 16px;
+  --card-padding: 16px;
+  --card-radius: 16px;
+  --page-title-size: 24px;
+  --section-title-size: 18px;
+  font-size: 14px;
+}
+.role-page.teacher .app-content {
+  --page-gutter: 0px;
+  --card-padding: 20px;
+  padding: 16px 24px 40px;
+}
+.role-page:not(.teacher) .app-frame > .app-header,
+.role-page.parent .parent-family-bar {
+  padding-inline: 16px;
+}
+.role-page.teacher .app-header {
+  padding-left: 262px;
+}
+.role-page .app-content :is(main.dashboard, main.teaching-content, main.examples-main, main.student-profile) {
+  padding: var(--page-top) var(--page-gutter) 32px;
+  margin: 0 auto;
+  min-width: 0;
+  max-width: 1200px;
+}
+.role-page.teacher .app-content > :is(.page-return, .workspace-kicker, .workspace-tabs, .grading-center) {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.role-page .app-content :is(.greeting, .example-heading, .roster-heading) {
+  margin: 0 0 20px;
+  padding: 0;
+}
+.role-page .app-content :is(.greeting, .roster-heading, .workspace-heading) .eyebrow,
+.role-page .app-content .teaching-content > .content-row:first-child .eyebrow {
+  display: none;
+}
+.role-page .app-content :is(.greeting, .example-heading, .roster-heading, .workspace-heading) h1,
+.role-page .app-content :is(.dashboard, .student-profile) > h1,
+.role-page .app-content .teaching-content > .content-row:first-child h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--page-title-size);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.role-page .app-content :is(.dashboard, .student-profile) > h1 {
+  margin-bottom: 20px;
+}
+.role-page .app-content :is(.greeting, .roster-heading, .workspace-heading) p,
+.role-page .app-content .teaching-content > .content-row:first-child + p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.role-page .app-content .teaching-content > .content-row:first-child + p {
+  margin-bottom: 20px;
+}
+.role-page .app-content .greeting > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 13px;
+}
+.role-page .app-content .page-return {
+  padding: 12px var(--page-gutter) 0;
+}
+.role-page .app-content .page-return a {
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+.role-page .app-content .workspace-heading {
+  padding: var(--page-top) 0 20px;
+  align-items: flex-start;
+}
+.role-page .app-content .workspace-kicker {
+  margin-top: 16px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.role-page .app-content .workspace-tabs {
+  gap: 0 20px;
+  margin-bottom: 16px;
+}
+.role-page .app-content .workspace-tabs a {
+  min-height: 44px;
+  font-size: 14px;
+}
+.role-page .app-content .roster-heading {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+}
+.role-page .app-content :is(.panel:not(.roster-panel), .card, .profile-identity) {
+  padding: var(--card-padding);
+  border-radius: var(--card-radius);
+}
+.role-page .app-content :is(.panel, .card) {
+  margin-top: 0;
+  margin-bottom: var(--section-gap);
+}
+.role-page .app-content .greeting > .section-heading {
+  margin: 0;
+  font-size: var(--section-title-size);
+  line-height: 1.5;
+}
+.role-page .app-content :is(.question-list, .learning-stats, .teacher-shortcuts, .material-compare) > :is(.panel, .card) {
+  margin: 0;
+}
+.role-page .app-content :is(.question-list, .learning-stats, .student-metric-grid, .teacher-shortcuts, .material-compare) {
+  gap: var(--section-gap);
+}
+.role-page .app-frame:not(.is-student-chat) .app-content :is(.panel, .card) h2 {
+  font-size: var(--section-title-size);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.role-page .app-content :is(.panel, .card) > h2 {
+  margin: 0 0 12px;
+}
+.role-page .app-content .content-row > h2 {
+  margin: 0;
+}
+.role-page .app-content :is(.panel, .card) > p {
+  line-height: 1.75;
+}
+.role-page .app-content :is(.content-row, .content-actions, .learning-actions, .roster-actions) {
+  gap: 12px;
+}
+.role-page .app-content :is(.content-actions, .learning-actions) > .primary {
+  width: auto;
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+.role-page .app-content .student-task-list .question-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+.role-page .app-content .student-task-list .question-list > .panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.role-page .app-content .student-task-list .question-list .content-row {
+  align-items: flex-start;
+  gap: 8px 12px;
+}
+.role-page .app-content .student-task-list .question-list p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.role-page .app-content .student-task-list .question-list .primary {
+  align-self: flex-end;
+  width: auto;
+  min-height: 44px;
+  margin-top: 0;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+.role-page .app-content .question-preview {
+  font-size: 16px;
+  line-height: 1.85;
+}
+.role-page .app-content .materials > .content-row:first-child .section-heading {
+  font-size: var(--section-title-size);
+  line-height: 1.5;
+  margin: 0;
+}
+.role-page .app-content .examples-main.support-page {
+  padding: 16px;
+}
+@media (max-width: 760px) {
+  .role-page.teacher .app-header {
+    padding: 0 16px;
+  }
+  .role-page.teacher .app-content {
+    padding-inline: 16px;
+  }
+  .role-page .app-content .roster-actions {
+    flex-wrap: wrap;
+  }
+  .role-page .app-content .workspace-heading {
+    gap: 12px;
+  }
+}

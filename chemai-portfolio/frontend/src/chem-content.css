@@ -1,0 +1,11 @@
+/* Keep formulas inline without vertical scroll controls on superscripts. */
+.formula {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 3px;
+  line-height: 1.7;
+  vertical-align: middle;
+  scrollbar-width: thin;
+}
