@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="智辅化学 ChemAI 在线交互演示，体验教师、学生、家长三端的化学教学与学习流程。">
+  <meta name="theme-color" content="#0c7678">
+  <title>智辅化学 ChemAI · 在线体验</title>
+  <style>
+    :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#1d303b;background:#f4f7f8;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh}a{color:inherit}main{width:min(1100px,100%);margin:auto;padding:48px 28px 32px}.brand{display:flex;gap:10px;align-items:center;font-size:22px;font-weight:700;color:#0c7678}.brand svg{width:28px;height:32px}.intro{padding:68px 0 36px}.eyebrow{font-size:13px;letter-spacing:.12em;color:#517079;margin:0 0 16px}h1{font-size:clamp(30px,5vw,46px);line-height:1.3;margin:0 0 18px;letter-spacing:-.03em}.lead{font-size:17px;line-height:1.9;margin:0;color:#59707a}.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.tags span{border:1px solid #d7e6e6;border-radius:100px;background:#ecf4f3;color:#35716c;padding:6px 12px;font-size:12px}.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.role{display:flex;flex-direction:column;background:#fff;border:1px solid #e0e8ec;border-radius:20px;padding:28px;min-width:0}.number{font-size:13px;color:#7a929b;margin-bottom:28px}.role h2{font-size:23px;margin:0 0 14px}.role p{font-size:14px;line-height:1.9;color:#617580;margin:0 0 28px;flex:1}.enter{display:block;text-decoration:none;text-align:center;border-radius:12px;background:#0c7678;color:#fff;font-size:15px;font-weight:600;padding:14px 8px}.enter:hover{background:#085e60}.enter:focus-visible{outline:3px solid #68c5bc;outline-offset:4px}.role.student .enter{background:#172f34}.role.parent .enter{background:#547454}.note{border-top:1px solid #dfe7e9;margin-top:36px;padding-top:22px;font-size:13px;line-height:1.9;color:#677d86}.note p{margin:0 0 8px}.note strong{font-weight:600;color:#455e69}footer{margin-top:28px;font-size:12px;color:#8a9ca3}
+    @media(max-width:760px){main{padding:28px 20px}.intro{padding:44px 0 28px}.roles{grid-template-columns:1fr}.role{padding:24px}.number{margin-bottom:18px}.role p{margin-bottom:20px}.lead{font-size:15px}.note{margin-top:28px}}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand"><svg viewBox="0 0 28 32" fill="none" aria-hidden="true"><path d="M10 3h8M11 3v9L4 25a3 3 0 0 0 3 4h14a3 3 0 0 0 3-4l-7-13V3M8 20h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ChemAI · 智辅化学</span></div>
+    <header class="intro">
+      <p class="eyebrow">在线交互演示</p>
+      <h1>体验化学教与学</h1>
+      <p class="lead">选择一个身份，探索化学教学与学习中的任务、反馈和成长。</p>
+      <div class="tags"><span>免安装</span><span>三端体验</span><span>演示数据</span></div>
+    </header>
+    <section class="roles" aria-label="选择体验身份">
+      <article class="role teacher"><span class="number">01 / TEACHER</span><h2>教师端</h2><p>查看班级学情与学生诊断，体验题目准备、任务发布和判卷复核。</p><a class="enter" href="teacher.html">进入教师端 →</a></article>
+      <article class="role student"><span class="number">02 / STUDENT</span><h2>学生端</h2><p>与 AI 助教互动，完成练习任务，查看学习反馈与错题记录。</p><a class="enter" href="student.html">进入学生端 →</a></article>
+      <article class="role parent"><span class="number">03 / PARENT</span><h2>家长端</h2><p>体验关联孩子，了解学习概况、查看学习报告与家长消息。</p><a class="enter" href="parent.html">进入家长端 →</a></article>
+    </section>
+    <aside class="note" aria-label="体验说明">
+      <p><strong>体验说明</strong>：本页面提供三端交互原型，账号与学习记录均为演示数据。请按页面提示使用演示登录。</p>
+      <p>AI 回复与业务结果使用预置内容，不调用付费服务。操作仅保存在当前浏览器，不跨设备同步；请勿填写真实学生信息。</p>
+    </aside>
+    <footer>智辅化学 ChemAI · 教学与学习辅助产品</footer>
+  </main>
+</body>
+</html>
